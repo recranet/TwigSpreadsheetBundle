@@ -51,6 +51,21 @@ You can find a prettier version on [readthedocs.org](httsp://readthedocs.org):
 
 All the installation instructions are located in the documentation.
 
+## Testing
+
+`tools/test-matrix.sh` runs the PHPUnit matrix of the GitHub Actions workflow
+locally, in a Docker container per PHP version:
+
+```bash
+tools/test-matrix.sh                        # the whole matrix
+tools/test-matrix.sh 8.3                    # one PHP version, both dependency sets
+tools/test-matrix.sh 8.3 lowest             # one combination
+tools/test-matrix.sh 8.3 lowest tests/Twig  # further arguments go to simple-phpunit
+```
+
+Each combination installs into its own vendor directory and composer.lock under
+`var/docker/`, so the checkout's own `vendor/` and `composer.lock` stay as they are.
+
 ## License
 
 This bundle is under the MIT license. See the complete license in the bundle:
