@@ -8,6 +8,9 @@ framework:
         utf8: true
         resource: "%kernel.project_dir%/config/routes.yaml"
 
+services:
+    logger: { class: Psr\Log\NullLogger }
+
 twig:
     strict_variables: true
 
