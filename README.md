@@ -63,8 +63,11 @@ tools/test-matrix.sh 8.3 lowest             # one combination
 tools/test-matrix.sh 8.3 lowest tests/Twig  # further arguments go to simple-phpunit
 ```
 
-Each combination installs into its own vendor directory and composer.lock under
-`var/docker/`, so the checkout's own `vendor/` and `composer.lock` stay as they are.
+Unless a single combination is selected, the run also covers `tests/Twig/Pdf`
+against dompdf, mPDF and TCPDF on the lowest supported PHP version, as the
+workflow does. Each combination installs into its own vendor directory,
+composer.json and composer.lock under `var/docker/`, so the checkout's own
+`vendor/`, `composer.json` and `composer.lock` stay as they are.
 
 ## License
 
