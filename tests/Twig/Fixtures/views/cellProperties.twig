@@ -41,5 +41,41 @@
             {% xlscell {'dataType': 's'} %}0.13370{% endxlscell %}
             {% xlscell {'dataType': 'n'} %}0.13370{% endxlscell %}
         {% endxlsrow %}
+        {% xlsrow %}
+            {% xlscell {
+                'style': {
+                    'borders': {
+                        'bottom': {
+                            'borderStyle': 'thin',
+                            'color': {'argb': 'ff123abc'}
+                        }
+                    },
+                    'fill': {
+                        'fillType': 'solid',
+                        'startColor': {'argb': 'ff00ccff'}
+                    },
+                    'font': {
+                        'color': {'argb': 'ffff3333'}
+                    }
+                }
+            } %}Lowercase{% endxlscell %}
+            {% xlscell {
+                'style': {
+                    'borders': {
+                        'bottom': {
+                            'borderStyle': 'thin',
+                            'color': {'argb': 'FF123ABC'}
+                        }
+                    },
+                    'fill': {
+                        'fillType': 'solid',
+                        'startColor': {'argb': 'FF00CCFF'}
+                    },
+                    'font': {
+                        'color': {'argb': 'FFFF3333'}
+                    }
+                }
+            } %}Uppercase{% endxlscell %}
+        {% endxlsrow %}
     {% endxlssheet %}
 {% endxlsdocument %}

@@ -71,6 +71,15 @@ class XlsXlsxTwigTest extends BaseTwigTest
 
         $hyperlink = $cell->getHyperlink();
         static::assertEquals('http://example.com/', $hyperlink->getUrl(), 'Unexpected value in url');
+
+        foreach (['A5' => 'Lowercase', 'B5' => 'Uppercase'] as $coordinate => $value) {
+            $style = $sheet->getCell($coordinate)->getStyle();
+
+            static::assertEquals($value, $sheet->getCell($coordinate)->getValue(), \sprintf('Unexpected value in %s', $coordinate));
+            static::assertEquals('ffff3333', strtolower($style->getFont()->getColor()->getARGB()), \sprintf('Unexpected value in font color of %s', $coordinate));
+            static::assertEquals('ff00ccff', strtolower($style->getFill()->getStartColor()->getARGB()), \sprintf('Unexpected value in fill startColor of %s', $coordinate));
+            static::assertEquals('ff123abc', strtolower($style->getBorders()->getBottom()->getColor()->getARGB()), \sprintf('Unexpected value in bottom border color of %s', $coordinate));
+        }
     }
 
     /**
