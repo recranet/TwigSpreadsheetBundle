@@ -77,7 +77,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.4"
+          php-version: "8.2"
           extensions: curl, gd, mbstring, xml, zip
           coverage: none
 
@@ -89,9 +89,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: vendor
-          key: ${{ runner.os }}-php-8.4-${{ matrix.pdf-library }}-${{ hashFiles('**/composer.json') }}
+          key: ${{ runner.os }}-php-8.2-${{ matrix.pdf-library }}-${{ hashFiles('**/composer.json') }}
           restore-keys: |
-            ${{ runner.os }}-php-8.4-${{ matrix.pdf-library }}-
+            ${{ runner.os }}-php-8.2-${{ matrix.pdf-library }}-
 
       - name: Install dependencies
         uses: ramsey/composer-install@v3
