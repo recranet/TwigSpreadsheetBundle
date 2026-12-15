@@ -1,3 +1,7 @@
+## 2.5.1
+
+ * Fix cache paths being stored in compiled templates: the document tag now reads the bundle configuration when it renders
+
 ## 2.5
 
  * Add support for Symfony 8, drop support for Symfony 6.4 and 7.0 to 7.3
