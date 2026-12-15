@@ -2,6 +2,7 @@
 
 namespace Recranet\TwigSpreadsheetBundle\Twig\Node;
 
+use Recranet\TwigSpreadsheetBundle\Twig\TwigSpreadsheetExtension;
 use Recranet\TwigSpreadsheetBundle\Wrapper\PhpSpreadsheetWrapper;
 use Twig\Attribute\YieldReady;
 use Twig\Compiler;
@@ -19,9 +20,7 @@ class DocumentNode extends BaseNode
     {
         $compiler->addDebugInfo($this)
             ->write("ob_start();\n")
-            ->write(self::CODE_INSTANCE.' = new '.PhpSpreadsheetWrapper::class.'($context, $this->env, ')
-                ->repr($this->attributes)
-            ->raw(');'.\PHP_EOL)
+            ->write(self::CODE_INSTANCE.' = new '.PhpSpreadsheetWrapper::class.'($context, $this->env, $this->env->getExtension('.TwigSpreadsheetExtension::class.'::class)->getAttributes());'.\PHP_EOL)
             ->write(self::CODE_INSTANCE.'->startDocument(')
                 ->subcompile($this->getNode('properties'))
             ->raw(');'.\PHP_EOL)

@@ -81,4 +81,12 @@ class CsvOdsXlsXlsxTwigTest extends BaseTwigTest
         static::assertEquals('NULL', $sheet->getCell('A2')->getValue(), 'Unexpected value in A2');
         static::assertEquals(2, $sheet->getCell('B2')->getValue(), 'Unexpected value in B2');
     }
+
+    public function testCompiledDocumentDoesNotContainConfiguration(): void
+    {
+        $source = static::$environment->getLoader()->getSourceContext('documentSimple.twig');
+        $compiledSource = static::$environment->compileSource($source);
+
+        static::assertStringNotContainsString(static::getCacheDir(), $compiledSource, 'Cache directory found in compiled template');
+    }
 }

@@ -63,7 +63,7 @@ class TwigSpreadsheetExtension extends AbstractExtension
             new AlignmentTokenParser([], HeaderFooterWrapper::ALIGNMENT_LEFT),
             new AlignmentTokenParser([], HeaderFooterWrapper::ALIGNMENT_RIGHT),
             new CellTokenParser(),
-            new DocumentTokenParser($this->attributes),
+            new DocumentTokenParser(),
             new DrawingTokenParser(),
             new HeaderFooterTokenParser([], HeaderFooterWrapper::BASETYPE_FOOTER),
             new HeaderFooterTokenParser([], HeaderFooterWrapper::BASETYPE_HEADER),
