@@ -11,6 +11,8 @@
             "email": "info@recranet.com"
         }
     ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
     "require": {
         "php": "^8.2",
         "ext-mbstring": "*",
