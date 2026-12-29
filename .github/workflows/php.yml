@@ -76,11 +76,13 @@ jobs:
                   extensions: curl, gd, mbstring, xml, zip
                   coverage: none
 
-            - name: Require PDF library
-              run: composer require --dev --no-update "${{ matrix.pdf-library }}"
-
             - name: Install dependencies
               uses: ramsey/composer-install@v3
+
+            - name: Require PDF library
+              run: composer require --dev "${{ matrix.pdf-library }}"
+              env:
+                  COMPOSER_POLICY_ADVISORIES_BLOCK: "0"
 
             - name: Run PHPUnit
               run: vendor/bin/simple-phpunit tests/Twig/Pdf

@@ -40,7 +40,7 @@ run_combination() {
     if [[ -n "${library}" ]]; then
         local name="${library//^/}"
         combination="php${php_version}-${name//[\/:]/-}"
-        install="composer require --dev --no-update --no-interaction '${library}' && ${install}"
+        install+=" && COMPOSER_POLICY_ADVISORIES_BLOCK=0 composer require --dev --no-interaction --no-progress --prefer-dist '${library}'"
     fi
 
     local work_dir="var/docker/${combination}"
